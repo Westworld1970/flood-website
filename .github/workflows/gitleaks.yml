@@ -71,3 +71,9 @@ jobs:
             echo "No base to compare against: scanning the tip commit"
             gitleaks git --redact --no-banner --log-opts="-1" .
           fi
+
+      # A secret in a command's arguments can be read by every program on the runner (22 Dec 2026).
+      # The copy comes from ewan-intelligence tools/no-secret-args; change it there, then rollout.py.
+      - name: No secrets in command arguments
+        if: ${{ !cancelled() }}
+        run: python3 .github/no-secret-args/check.py .
